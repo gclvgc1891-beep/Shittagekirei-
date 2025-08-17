@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>何やってるんですか‼️勉強してください‼️</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400&family=Dela+Gothic+One&family=Hachi+Maru+Pop&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --chroma:#00d400; /* クロマキー緑 */
+      --mincho:'Noto Serif JP','Hiragino Mincho ProN','Hiragino Mincho Pro','Yu Mincho','MS Mincho',serif;
+      --pop:'Dela Gothic One','Hachi Maru Pop','DFPOP1-W9','Arial Black','Impact',system-ui,sans-serif;
+    }
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0;
+      background:var(--chroma);
+      display:flex; align-items:center; justify-content:center;
+      padding:16px;
+      font-family:var(--mincho);
+    }
+    .app{
+      width:min(960px,100%);
+      background:rgba(255,255,255,.15);
+      backdrop-filter:blur(2px);
+      border-radius:16px;
+      padding:16px;
+      box-shadow:0 10px 30px rgba(0,0,0,.2);
+    }
+    h1{ margin:0 0 12px; font-family:var(--pop); font-weight:900; letter-spacing:.02em; }
+    .form{ display:flex; gap:8px; }
+    textarea{
+      flex:1; min-height:84px; padding:12px; border-radius:12px; border:none; outline:none;
+      font-family:var(--mincho); font-weight:300; font-size:16px; color:#000; background:#fff;
+    }
+    button{
+      padding:12px 16px; border:none; border-radius:12px; font-weight:800; cursor:pointer;
+      background:#111; color:#fff;
+    }
+    .feed{ margin-top:16px; display:flex; flex-direction:column; gap:12px; }
+    .msg{ background:#fff; border-radius:12px; padding:12px; }
+    .user{ font-family:var(--mincho); font-weight:300; color:#000; font-size:16px; }
+    .reply{ font-family:var(--pop); font-weight:900; font-size:48px; line-height:1.15;
+            display:flex; flex-wrap:wrap; gap:0 .06em;
+            color:#ff0000;
+            text-shadow:
+              2px 2px 0 #000,
+              4px 4px 0 #000,
+              6px 6px 0 #000,
+              0 -1px 3px rgba(255,255,255,0.8), /* 光沢感 */
+              0 2px 6px rgba(255,0,0,0.6),
+              0 4px 12px rgba(0,0,0,0.8);
+    }
+    .reply span{ display:inline-block; font-weight:900; }
+    .smallnote{ display:none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>叱咤ジェネレーター</h1>
+    <div class="form">
+      <textarea id="input" placeholder="ここに何を書いても…"></textarea>
+      <button id="send" type="button">送信</button>
+    </div>
+    <div class="smallnote">背景はクロマキー緑。入力は細い黒の明朝体／返答は極太ポップ体で赤・3D黒シャドウ・光沢付きでギャング感。Ctrl/⌘+Enterでも送信できます。</div>
+    <div id="feed" class="feed"></div>
+  </div>
+
+  <script>
+    const FIXED = '何やってるんですか‼️勉強してください‼️';
+
+    const input = document.getElementById('input');
+    const send  = document.getElementById('send');
+    const feed  = document.getElementById('feed');
+
+    function colorize(text){
+      const frag = document.createDocumentFragment();
+      for (const ch of [...text]){
+        const span = document.createElement('span');
+        span.textContent = ch;
+        frag.appendChild(span);
+      }
+      return frag;
+    }
+
+    function addPair(){
+      const val = input.value.trim();
+      if(!val) return;
+
+      const u = document.createElement('div');
+      u.className = 'msg user';
+      u.textContent = val;
+
+      const r = document.createElement('div');
+      r.className = 'msg reply';
+      r.appendChild(colorize(FIXED));
+
+      feed.prepend(r);
+      feed.prepend(u);
+      input.value = '';
+      input.focus();
+    }
+
+    send.addEventListener('click', addPair);
+    input.addEventListener('keydown', (e)=>{
+      if((e.ctrlKey || e.metaKey) && e.key === 'Enter') addPair();
+    });
+  </script>
+</body>
+</html>
